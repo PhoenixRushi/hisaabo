@@ -11,6 +11,8 @@ on:
       - "scripts/**"
       - "parity-exceptions.yaml"
       - ".github/workflows/parity-check.yml"
+  push:
+    branches: [ci-validation/pr-108-20261214]
 
 # Least privilege: the only write scope (PR comments) is granted to the job.
 permissions:
@@ -48,7 +50,7 @@ jobs:
       - name: Get changed files
         id: changed
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'a032f9ff6b3995ad849f72f981a9be8700734188' }}
           HEAD_SHA: ${{ github.sha }}
         run: |
           git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/changed-files.txt"

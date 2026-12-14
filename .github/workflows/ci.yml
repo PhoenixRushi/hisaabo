@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, ci-validation/pr-108-20261214]
 
 permissions:
   contents: read
@@ -130,7 +130,7 @@ jobs:
       # marker; see scripts/check-migrations.ts.
       - name: Check new migrations
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'a032f9ff6b3995ad849f72f981a9be8700734188' }}
         run: $NODE_TS scripts/check-migrations.ts --base "$BASE_SHA"
 
   test:
@@ -434,7 +434,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: typecheck-lint
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/ci-validation/pr-108-20261214'
     strategy:
       fail-fast: false
       matrix:

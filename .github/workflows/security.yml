@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, ci-validation/pr-108-20261214]
   schedule:
     # Weekly (Mondays 04:17 UTC) so newly disclosed advisories surface even
     # when nothing is being merged.
